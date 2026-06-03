@@ -1,0 +1,158 @@
+{
+  "runs": [
+    {
+      "session_id": "devin-abefcac8c305460fa7efca1cd51cb4f4",
+      "title": "GitHub Issue #34: bs",
+      "status": "completed",
+      "created_at": "2026-06-03T06:28:33.922Z",
+      "updated_at": "2026-06-03T06:31:35.682Z",
+      "devin_url": "https://app.devin.ai/sessions/abefcac8c305460fa7efca1cd51cb4f4",
+      "pull_request": "https://github.com/vineeth2281/superset_fork/pull/35",
+      "pr_status": "merged",
+      "issue_status": "closed",
+      "issue_number": 34,
+      "trigger_type": "github_issue",
+      "target_repo": "vineeth2281/superset_fork",
+      "duration": 182,
+      "messages": [
+        {
+          "type": "initial_user_message",
+          "event_id": "event-019e8c2b8b0e7b3092372670ec9c9a3c",
+          "message": "Please clone the repository: https://github.com/vineeth2281/superset_fork\nA new issue has been reported:\nTitle: bs\nDescription:\n### Bug description\n\nin superset/utils/core.py add a binary search function\n\n### Screenshots/recordings\n\n_No response_\n\n### Superset version\n\nmaster / latest-dev\n\n### Python version\n\n3.9\n\n### Node version\n\n16\n\n### Browser\n\nChrome\n\n### Additional context\n\n_No response_\n\n### Checklist\n\n- [ ] I have searched Superset docs and Slack and didn't find a solution to my problem.\n- [ ] I have searched the GitHub issue tracker and didn't find a similar bug report.\n- [ ] I have checked Superset's logs for errors and if I found a relevant Python stacktrace, I included it here as text in the \"additional context\" section.\n\nYour task is to identify the source of this issue in the codebase, write a fix, verify that the fix works (by running package installation and/or tests if available), commit the change to a new branch, push it, and create a Pull Request on GitHub back to the repository https://github.com/vineeth2281/superset_fork.",
+          "timestamp": "2026-06-03T06:28:44.419287+00:00",
+          "username": "vineethramesh2",
+          "origin": "api",
+          "user_id": "email|6a1daaea2fae80d07beb7d1e"
+        },
+        {
+          "type": "devin_message",
+          "event_id": "event-019e8c2b94857a528e1324d2938b9769",
+          "message": "On it — cloning superset_fork and adding a binary search function to `superset/utils/core.py`, then I'll open a PR.",
+          "timestamp": "2026-06-03T06:28:46.955496+00:00",
+          "username": null,
+          "origin": null,
+          "user_id": null
+        }
+      ],
+      "has_reviewer_comment": true
+    },
+    {
+      "session_id": "devin-d1864989c57143b5b743b7ecaca3af15",
+      "title": "GitHub Issue #28: rtim",
+      "status": "completed",
+      "created_at": "2026-06-03T05:10:11.318Z",
+      "updated_at": "2026-06-03T05:11:49.447Z",
+      "devin_url": "https://app.devin.ai/sessions/d1864989c57143b5b743b7ecaca3af15",
+      "pull_request": "https://github.com/vineeth2281/superset_fork/pull/29",
+      "pr_status": "merged",
+      "issue_status": "closed",
+      "issue_number": 28,
+      "trigger_type": "github_issue",
+      "target_repo": "vineeth2281/superset_fork",
+      "duration": 98,
+      "messages": [
+        {
+          "type": "initial_user_message",
+          "event_id": "event-019e8be3c8f17e8797326563adc4789b",
+          "message": "Please clone the repository: https://github.com/vineeth2281/superset_fork\nA new issue has been reported:\nTitle: rtim\nDescription:\n### Bug description\n\nin Superset/utils/core.py remove timsort funtion\n\n### Screenshots/recordings\n\n_No response_\n\n### Superset version\n\nmaster / latest-dev\n\n### Python version\n\n3.9\n\n### Node version\n\n16\n\n### Browser\n\nChrome\n\n### Additional context\n\n_No response_\n\n### Checklist\n\n- [ ] I have searched Superset docs and Slack and didn't find a solution to my problem.\n- [ ] I have searched the GitHub issue tracker and didn't find a similar bug report.\n- [ ] I have checked Superset's logs for errors and if I found a relevant Python stacktrace, I included it here as text in the \"additional context\" section.\n\nYour task is to identify the source of this issue in the codebase, write a fix, verify that the fix works (by running package installation and/or tests if available), commit the change to a new branch, push it, and create a Pull Request on GitHub back to the repository https://github.com/vineeth2281/superset_fork.",
+          "timestamp": "2026-06-03T05:10:21.669045+00:00",
+          "username": "vineethramesh2",
+          "origin": "api",
+          "user_id": "email|6a1daaea2fae80d07beb7d1e"
+        },
+        {
+          "type": "devin_message",
+          "event_id": "event-019e8be3d3ec70e3a79668005b442676",
+          "message": "On it — cloning superset_fork and removing the `timsort` function from `superset/utils/core.py`, then I'll push a branch and open a PR.",
+          "timestamp": "2026-06-03T05:10:24.644700+00:00",
+          "username": null,
+          "origin": null,
+          "user_id": null
+        }
+      ]
+    },
+    {
+      "session_id": "devin-341ade19290841d6930fe7feb1d53723",
+      "title": "GitHub Issue #25: timsort",
+      "status": "completed",
+      "created_at": "2026-06-03T05:03:57.648Z",
+      "updated_at": "2026-06-03T05:05:53.488Z",
+      "devin_url": "https://app.devin.ai/sessions/341ade19290841d6930fe7feb1d53723",
+      "pull_request": "https://github.com/vineeth2281/superset_fork/pull/26",
+      "pr_status": "merged",
+      "issue_status": "closed",
+      "issue_number": 25,
+      "trigger_type": "github_issue",
+      "target_repo": "vineeth2281/superset_fork",
+      "duration": 101,
+      "messages": [
+        {
+          "type": "initial_user_message",
+          "event_id": "event-019e8bde152c746a81821d8c1bb36182",
+          "message": "Please clone the repository: https://github.com/vineeth2281/superset_fork\nA new issue has been reported:\nTitle: timsort\nDescription:\n### Bug description\n\nin Superset/utils/core.py add tim sort function at last\n\n### Screenshots/recordings\n\n_No response_\n\n### Superset version\n\nmaster / latest-dev\n\n### Python version\n\n3.9\n\n### Node version\n\n16\n\n### Browser\n\nChrome\n\n### Additional context\n\n_No response_\n\n### Checklist\n\n- [ ] I have searched Superset docs and Slack and didn't find a solution to my problem.\n- [ ] I have searched the GitHub issue tracker and didn't find a similar bug report.\n- [ ] I have checked Superset's logs for errors and if I found a relevant Python stacktrace, I included it here as text in the \"additional context\" section.\n\nYour task is to identify the source of this issue in the codebase, write a fix, verify that the fix works (by running package installation and/or tests if available), commit the change to a new branch, push it, and create a Pull Request on GitHub back to the repository https://github.com/vineeth2281/superset_fork.",
+          "timestamp": "2026-06-03T05:04:07.970492+00:00",
+          "username": "vineethramesh2",
+          "origin": "api",
+          "user_id": "email|6a1daaea2fae80d07beb7d1e"
+        },
+        {
+          "type": "devin_message",
+          "event_id": "event-019e8bde209c7cb1a214f0863f2eece6",
+          "message": "On it — cloning the repo and adding a `tim_sort` function to the end of `superset/utils/core.py`, then opening a PR.",
+          "timestamp": "2026-06-03T05:04:11.049375+00:00",
+          "username": null,
+          "origin": null,
+          "user_id": null
+        },
+        {
+          "type": "devin_message",
+          "event_id": "event-019e8bdfc6f07c7088d77f551896cc14",
+          "message": "PR merged: https://github.com/vineeth2281/superset_fork/pull/26\n\nAdded `tim_sort` (hybrid merge sort + insertion sort) and a private `_insertion_sort_for_timsort` helper at the end of `superset/utils/core.py`.",
+          "timestamp": "2026-06-03T05:06:00.338613+00:00",
+          "username": null,
+          "origin": null,
+          "user_id": null
+        }
+      ],
+      "has_reviewer_comment": true
+    },
+    {
+      "session_id": "devin-8ccb774371eb4b9b81d4a4d9c80410b6",
+      "title": "GitHub Issue #22: remove insfunc",
+      "status": "completed",
+      "created_at": "2026-06-03T04:58:50.052Z",
+      "updated_at": "2026-06-03T05:00:20.790Z",
+      "devin_url": "https://app.devin.ai/sessions/8ccb774371eb4b9b81d4a4d9c80410b6",
+      "pull_request": "https://github.com/vineeth2281/superset_fork/pull/23",
+      "pr_status": "merged",
+      "issue_status": "closed",
+      "issue_number": 22,
+      "trigger_type": "github_issue",
+      "target_repo": "vineeth2281/superset_fork",
+      "duration": 91,
+      "messages": [
+        {
+          "type": "initial_user_message",
+          "event_id": "event-019e8bd962f074989f935db90a4757f1",
+          "message": "Please clone the repository: https://github.com/vineeth2281/superset_fork\nA new issue has been reported:\nTitle: remove insfunc\nDescription:\n### Bug description\n\nin Superset/utils/core.py remove insersetuctionion sort f\n\n### Screenshots/recordings\n\n_No response_\n\n### Superset version\n\nmaster / latest-dev\n\n### Python version\n\n3.9\n\n### Node version\n\n16\n\n### Browser\n\nChrome\n\n### Additional context\n\n_No response_\n\n### Checklist\n\n- [ ] I have searched Superset docs and Slack and didn't find a solution to my problem.\n- [ ] I have searched the GitHub issue tracker and didn't find a similar bug report.\n- [ ] I have checked Superset's logs for errors and if I found a relevant Python stacktrace, I included it here as text in the \"additional context\" section.\n\nYour task is to identify the source of this issue in the codebase, write a fix, verify that the fix works (by running package installation and/or tests if available), commit the change to a new branch, push it, and create a Pull Request on GitHub back to the repository https://github.com/vineeth2281/superset_fork.",
+          "timestamp": "2026-06-03T04:59:00.198479+00:00",
+          "username": "vineethramesh2",
+          "origin": "api",
+          "user_id": "email|6a1daaea2fae80d07beb7d1e"
+        },
+        {
+          "type": "devin_message",
+          "event_id": "event-019e8bd97ad874b18f3b0a77e3be2d77",
+          "message": "On it. I'll clone superset_fork, find and remove the insertion sort function in superset/utils/core.py, verify, and open a PR.",
+          "timestamp": "2026-06-03T04:59:06.621550+00:00",
+          "username": null,
+          "origin": null,
+          "user_id": null
+        }
+      ],
+      "has_reviewer_comment": true
+    }
+  ],
+  "autoMerge": false,
+  "autoMergeEnabledAt": null
+}

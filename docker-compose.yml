@@ -1,0 +1,12 @@
+services:
+  remediation-orchestrator:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DEVIN_API_KEY
+      - GITHUB_TOKEN
+    volumes:
+      - ./db.json:/usr/src/app/db.json
+    restart: unless-stopped

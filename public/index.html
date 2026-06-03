@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devin Auto-Remediation Observability Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Chart.js CDN for metrics visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="background-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-glow"></div>
+        <span class="logo-text">Devin <span class="accent-text">Auto-Remediate</span></span>
+      </div>
+      <div class="header-controls">
+        <div class="toggle-container">
+          <span class="toggle-label">Automate Merge</span>
+          <label class="switch">
+            <input type="checkbox" id="toggle-auto-merge">
+            <span class="slider round"></span>
+          </label>
+        </div>
+        <div class="system-status">
+          <span class="status-indicator-dot online"></span>
+          <span class="status-label">Agent Engine: Online</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="dashboard-grid">
+      
+      <!-- Metrics Section -->
+      <section class="metrics-row">
+        <div class="metric-card">
+          <div class="metric-info">
+            <span class="metric-label">Total Triggers Received</span>
+            <h2 class="metric-value" id="metric-total">0</h2>
+          </div>
+          <div class="metric-icon total">⚡</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-info">
+            <span class="metric-label">Active Devin Sessions</span>
+            <h2 class="metric-value text-running" id="metric-running">0</h2>
+          </div>
+          <div class="metric-icon running">⏳</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-info">
+            <span class="metric-label">Pull Requests Opened</span>
+            <h2 class="metric-value text-saved" id="metric-prs">0</h2>
+          </div>
+          <div class="metric-icon prs">🐙</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-info">
+            <span class="metric-label">Pull Requests Merged</span>
+            <h2 class="metric-value text-completed" id="metric-merged">0</h2>
+          </div>
+          <div class="metric-icon merged">💎</div>
+        </div>
+
+
+
+        <div class="metric-card">
+          <div class="metric-info">
+            <span class="metric-label">Avg Resolution Time</span>
+            <h2 class="metric-value text-running" id="metric-avg-time">0m</h2>
+          </div>
+          <div class="metric-icon time">⏱️</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-info">
+            <span class="metric-label">Dev Hours Saved</span>
+            <h2 class="metric-value text-completed" id="metric-hours-saved">0h</h2>
+          </div>
+          <div class="metric-icon hours">💡</div>
+        </div>
+      </section>
+
+
+
+      <!-- Dashboard Layout Content -->
+      <div class="dashboard-content">
+        <!-- Sidebar Panel for Triggering Custom Sessions -->
+        <section class="sidebar-panel">
+          <h3>Trigger Remediation</h3>
+          <p class="section-desc">Launch an automated Devin agent session with custom instructions</p>
+          <form id="trigger-form" class="trigger-form">
+            <div class="form-group">
+              <label for="trigger-title">Task / Issue Title</label>
+              <input type="text" id="trigger-title" placeholder="e.g. Refactor file or upgrade dependencies" required>
+            </div>
+            <div class="form-group">
+              <label for="trigger-type">Remediation Type</label>
+              <select id="trigger-type" required>
+                <option value="custom">Custom Remediation Task</option>
+                <option value="dependabot">Dependabot Vulnerability Upgrade</option>
+                <option value="lint">Code Quality Lint & Style Fix</option>
+              </select>
+            </div>
+            <div class="form-group desc-group">
+              <label for="trigger-desc">Custom Instructions / Description</label>
+              <textarea id="trigger-desc" rows="5" placeholder="Describe the remediation task in detail (e.g. target files, required fixes, or dependency constraints)..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-trigger-submit" id="btn-trigger-submit">
+              ⚡ Launch Remediation Agent
+            </button>
+          </form>
+        </section>
+
+        <!-- Main Run logs -->
+        <section class="main-panel">
+          <div class="panel-header flex-header">
+            <div>
+              <h3>Active & Historical Runs</h3>
+              <p>Real-time monitor of programmatically managed Devin sessions</p>
+            </div>
+            <button class="btn btn-refresh" id="btn-refresh-logs">🔄 Refresh</button>
+          </div>
+
+          <div class="table-container">
+            <table class="runs-table">
+              <thead>
+                <tr>
+                  <th>Run / Issue</th>
+                  <th>Trigger Source</th>
+                  <th>Status</th>
+                  <th>Started At</th>
+                  <th>Devin Workspace</th>
+                  <th>Pull Request Output</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="runs-table-body">
+                <tr>
+                  <td colspan="7" class="table-empty">Loading runs history...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Runs Table Pagination Controls -->
+          <div class="pagination-controls" id="pagination-container">
+            <button class="btn-pagination" id="btn-prev-page" disabled>&larr; Previous</button>
+            <span class="pagination-info" id="pagination-info">Page 1 of 1</span>
+            <button class="btn-pagination" id="btn-next-page" disabled>Next &rarr;</button>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Apple-style Glassmorphic Confirmation Modal -->
+  <div id="delete-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-icon">⚠️</div>
+      <h4>Delete Record?</h4>
+      <p>Are you sure you want to permanently remove this Devin session log? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn-modal btn-modal-cancel" id="btn-cancel-delete">Cancel</button>
+        <button class="btn-modal btn-modal-danger" id="btn-confirm-delete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apple-style Glassmorphic Merge Confirmation Modal -->
+  <div id="merge-confirm-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-icon">🐙</div>
+      <h4>Merge Pull Request?</h4>
+      <p>Are you sure you want to merge this Pull Request on GitHub and close the associated issue?</p>
+      <div class="modal-actions">
+        <button class="btn-modal btn-modal-cancel" id="btn-cancel-merge-confirm">Cancel</button>
+        <button class="btn-modal btn-modal-danger" id="btn-submit-merge-confirm" style="background: var(--color-success); box-shadow: 0 4px 12px rgba(52, 199, 89, 0.2);">Merge</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Devin Interactive Log Timeline Modal -->
+  <div id="log-modal" class="modal-overlay">
+    <div class="modal-card log-modal-card">
+      <button class="btn-close-modal" id="btn-close-log-modal">&times;</button>
+      <div class="log-modal-header flex-header">
+        <div>
+          <h4 id="log-modal-title">Devin Interactive Log</h4>
+          <p id="log-modal-repo" class="text-small"></p>
+        </div>
+        <div id="log-modal-pr-action">
+          <!-- Dynamic Merge PR Button / Status Badge -->
+        </div>
+      </div>
+      <div class="message-timeline" id="log-modal-timeline">
+        <!-- Live timeline messages will be injected dynamically -->
+      </div>
+      <div class="message-input-area">
+        <input type="text" placeholder="Send an instruction to Devin..." id="log-modal-input">
+        <button class="btn-send-message" id="btn-log-modal-send">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glassmorphic Popup Notification Backdrop -->
+  <div id="toast-backdrop" class="toast-backdrop-overlay"></div>
+
+  <!-- Glassmorphic Popup Notification -->
+  <div id="pr-notification" class="toast-notification">
+    <div class="toast-content">
+      <div class="toast-icon">🚀</div>
+      <div class="toast-text">
+        <h5 id="toast-title">Issue Fixed!</h5>
+        <p id="toast-message">Your issue has been fixed and a Pull Request is ready.</p>
+      </div>
+      <button class="btn-close-toast" id="btn-close-toast">&times;</button>
+    </div>
+    <div class="toast-actions">
+      <a href="#" target="_blank" class="btn-toast btn-toast-secondary" id="toast-btn-view">View PR</a>
+      <button class="btn-toast btn-toast-secondary" id="toast-btn-cancel-pr">Cancel</button>
+      <button class="btn-toast btn-toast-primary" id="toast-btn-merge">Merge PR</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
