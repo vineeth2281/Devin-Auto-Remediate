@@ -118,7 +118,7 @@ app.post('/api/settings', async (req, res) => {
   res.status(400).json({ error: "Invalid autoMerge value." });
 });
 
-// Delete a specific run
+// Delete a specific run (and close the Devin session if running)
 app.delete('/api/runs/:id', (req, res) => {
   const { id } = req.params;
   const initialLength = db.runs.length;
@@ -127,9 +127,26 @@ app.delete('/api/runs/:id', (req, res) => {
   if (db.runs.length === initialLength) {
     return res.status(404).json({ error: "Run not found" });
   }
-  
+
   saveDB();
   res.json({ success: true, message: "Run deleted successfully" });
+
+  // Attempt to close/delete the Devin session on the Devin API side in the background
+  fetch(`https://api.devin.ai/v1/sessions/${id}`, {
+    method: 'DELETE',
+    headers: {
+      "Authorization": `Bearer ${DEVIN_API_KEY}`
+    }
+  }).then(async (response) => {
+    if (response.ok) {
+      console.log(`Successfully closed/deleted Devin session ${id} on Devin API.`);
+    } else {
+      const errText = await response.text();
+      console.warn(`Devin API returned status ${response.status} when deleting session ${id}: ${errText}`);
+    }
+  }).catch((err) => {
+    console.error(`Failed to delete Devin session ${id} via API:`, err);
+  });
 });
 
 // Get detailed run info, fetching live messages directly from Devin API
@@ -154,19 +171,16 @@ app.get('/api/runs/:id', async (req, res) => {
       run.messages = sessionData.messages || [];
       run.updated_at = new Date().toISOString();
       
-      if (sessionData.status === 'finished') {
-        run.status = 'completed';
-      } else if (sessionData.status === 'suspended') {
-        run.status = 'failed';
-      } else if (sessionData.status_enum === 'suspended' || sessionData.status_enum === 'failed') {
-        run.status = 'failed';
-      }
-
       if (sessionData.pull_request && sessionData.pull_request.url) {
         run.pull_request = sessionData.pull_request.url;
-        if (run.status === 'running') {
-          run.status = 'completed';
-        }
+      }
+
+      if (sessionData.status === 'finished' || sessionData.status === 'completed' || sessionData.status_enum === 'completed' || run.pull_request) {
+        run.status = 'completed';
+      } else if (sessionData.status === 'suspended' || sessionData.status_enum === 'suspended' || sessionData.status_enum === 'failed') {
+        run.status = 'failed';
+      } else {
+        run.status = 'running';
       }
 
       // Check GitHub comments for PR feedback if pull_request is active and GITHUB_TOKEN is set
@@ -547,23 +561,16 @@ async function pollActiveSessions() {
         run.updated_at = new Date().toISOString();
         
         // Determine status: Devin API status enum can be running, blocked, finished, suspended
-        if (sessionData.status === 'finished') {
+        if (sessionData.pull_request && sessionData.pull_request.url) {
+          run.pull_request = sessionData.pull_request.url;
+        }
+
+        if (sessionData.status === 'finished' || sessionData.status === 'completed' || sessionData.status_enum === 'completed' || run.pull_request) {
           run.status = 'completed';
-        } else if (sessionData.status === 'suspended') {
-          run.status = 'failed';
-        } else if (sessionData.status_enum === 'suspended' || sessionData.status_enum === 'failed') {
+        } else if (sessionData.status === 'suspended' || sessionData.status_enum === 'suspended' || sessionData.status_enum === 'failed') {
           run.status = 'failed';
         } else {
           run.status = 'running';
-        }
-
-        // Check if a Pull Request is available
-        if (sessionData.pull_request && sessionData.pull_request.url) {
-          run.pull_request = sessionData.pull_request.url;
-          // If we got a PR and status is running or finished, we can treat it as completed/success
-          if (run.status === 'running') {
-            run.status = 'completed';
-          }
         }
 
         // Check comments via GitHub API during polling if GITHUB_TOKEN is active
